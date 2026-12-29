@@ -1,6 +1,7 @@
 const express=require("express"), session=require("express-session"), cookieParser=require("cookie-parser");
 const bcrypt=require("bcryptjs"), {Pool}=require("pg");
 const app=express(); app.use(express.json({limit:"1mb"})); app.use(cookieParser());
+app.set('trust proxy', 1);
 app.use(session({secret:process.env.SESSION_SECRET||"dev-only-change-me",resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",maxAge:7*864e5}}));
 app.use(express.static("public"));
 const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL?.includes("localhost")?false:{rejectUnauthorized:false}});
